@@ -1,1 +1,6 @@
-export interface Share { id: string; resourceId: string; sharedWith: string; createdAt: string; }
+export interface Share {
+  id: string;
+  resourceId: string;
+  sharedWith: string;
+  createdAt: string;
+}

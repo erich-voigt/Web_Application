@@ -11,7 +11,10 @@ export default function AppLayout() {
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
-          <Link to={homePath} className="text-lg font-bold tracking-tight text-slate-900">
+          <Link
+            to={homePath}
+            className="text-lg font-bold tracking-tight text-slate-900"
+          >
             Resource Manager
           </Link>
           <Link

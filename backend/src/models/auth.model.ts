@@ -1,7 +1,16 @@
 import type { User } from "../types/user.types.js";
-import type { LoginInput, LoginResult, PublicUser, RegisterInput } from "../types/auth.types.js";
+import type {
+  LoginInput,
+  LoginResult,
+  PublicUser,
+  RegisterInput,
+} from "../types/auth.types.js";
 import { createUser, findUserByEmail, findUserById } from "./user.model.js";
-import { createSession, deleteSession, findSessionUserId } from "./session.model.js";
+import {
+  createSession,
+  deleteSession,
+  findSessionUserId,
+} from "./session.model.js";
 
 export function toPublicUser(user: User): PublicUser {
   const { password: _password, ...publicUser } = user;
@@ -9,9 +18,13 @@ export function toPublicUser(user: User): PublicUser {
 }
 
 // NOTE: passwords are stored and compared in plaintext on purpose (prototype only).
-export async function login({ email, password }: LoginInput): Promise<LoginResult> {
+export async function login({
+  email,
+  password,
+}: LoginInput): Promise<LoginResult> {
   const user = await findUserByEmail(email);
-  if (!user || user.password !== password) return { ok: false, reason: "invalid_credentials" };
+  if (!user || user.password !== password)
+    return { ok: false, reason: "invalid_credentials" };
   if (!user.approved) return { ok: false, reason: "pending_approval" };
   return { ok: true, token: createSession(user.id), user: toPublicUser(user) };
 }
@@ -21,7 +34,9 @@ export function logout(token: string): void {
 }
 
 /** Resolves a session token to its user; undefined if the session or user is gone/unapproved. */
-export async function getUserFromToken(token: string): Promise<User | undefined> {
+export async function getUserFromToken(
+  token: string,
+): Promise<User | undefined> {
   const userId = findSessionUserId(token);
   if (!userId) return undefined;
   const user = await findUserById(userId);

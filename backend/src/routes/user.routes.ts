@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { approveUserAccount, listPendingUsers, listUsers, rejectUserAccount } from "../controllers/user.controller.js";
+import {
+  approveUserAccount,
+  listPendingUsers,
+  listUsers,
+  rejectUserAccount,
+} from "../controllers/user.controller.js";
 import { requireAuth, requireRole } from "../middleware/auth.middleware.js";
 
 const router = Router();

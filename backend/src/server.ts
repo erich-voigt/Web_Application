@@ -22,11 +22,22 @@ app.use("/api", (_request: Request, response: Response) => {
 });
 
 // Catches malformed JSON bodies and any unexpected errors.
-app.use((error: unknown, _request: Request, response: Response, _next: NextFunction) => {
-  const status = (error as { status?: number })?.status ?? 500;
-  if (status >= 500) console.error(error);
-  response.status(status).json({ error: status >= 500 ? "Something went wrong." : "Invalid request." });
-});
+app.use(
+  (
+    error: unknown,
+    _request: Request,
+    response: Response,
+    _next: NextFunction,
+  ) => {
+    const status = (error as { status?: number })?.status ?? 500;
+    if (status >= 500) console.error(error);
+    response
+      .status(status)
+      .json({
+        error: status >= 500 ? "Something went wrong." : "Invalid request.",
+      });
+  },
+);
 
 app.listen(port, () => {
   console.log(`API server listening on http://localhost:${port}`);

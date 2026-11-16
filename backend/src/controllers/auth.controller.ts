@@ -8,9 +8,13 @@ function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-export async function loginUser(request: Request, response: Response): Promise<void> {
+export async function loginUser(
+  request: Request,
+  response: Response,
+): Promise<void> {
   const email = text(request.body?.email);
-  const password = typeof request.body?.password === "string" ? request.body.password : "";
+  const password =
+    typeof request.body?.password === "string" ? request.body.password : "";
   if (!email || !password) {
     response.status(400).json({ error: "Email and password are required." });
     return;
@@ -31,13 +35,19 @@ export async function loginUser(request: Request, response: Response): Promise<v
   response.json({ token: result.token, user: result.user });
 }
 
-export async function registerUser(request: Request, response: Response): Promise<void> {
+export async function registerUser(
+  request: Request,
+  response: Response,
+): Promise<void> {
   const username = text(request.body?.username);
   const email = text(request.body?.email);
-  const password = typeof request.body?.password === "string" ? request.body.password : "";
+  const password =
+    typeof request.body?.password === "string" ? request.body.password : "";
 
   if (!username || !email || !password) {
-    response.status(400).json({ error: "Username, email and password are required." });
+    response
+      .status(400)
+      .json({ error: "Username, email and password are required." });
     return;
   }
   if (!EMAIL_PATTERN.test(email)) {
@@ -45,7 +55,9 @@ export async function registerUser(request: Request, response: Response): Promis
     return;
   }
   if (password.length < 6) {
-    response.status(400).json({ error: "Password must be at least 6 characters." });
+    response
+      .status(400)
+      .json({ error: "Password must be at least 6 characters." });
     return;
   }
 
@@ -53,19 +65,31 @@ export async function registerUser(request: Request, response: Response): Promis
     const user = await register({ username, email, password });
     response.status(201).json({
       user,
-      message: "Account created. An administrator must approve it before you can log in.",
+      message:
+        "Account created. An administrator must approve it before you can log in.",
     });
   } catch (error) {
     // The user model throws a readable message for duplicate email/username.
-    response.status(409).json({ error: error instanceof Error ? error.message : "Could not create account." });
+    response
+      .status(409)
+      .json({
+        error:
+          error instanceof Error ? error.message : "Could not create account.",
+      });
   }
 }
 
-export function logoutUser(request: AuthenticatedRequest, response: Response): void {
+export function logoutUser(
+  request: AuthenticatedRequest,
+  response: Response,
+): void {
   if (request.token) logout(request.token);
   response.status(204).end();
 }
 
-export function getCurrentUser(request: AuthenticatedRequest, response: Response): void {
+export function getCurrentUser(
+  request: AuthenticatedRequest,
+  response: Response,
+): void {
   response.json({ user: toPublicUser(request.user!) });
 }

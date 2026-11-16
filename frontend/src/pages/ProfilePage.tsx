@@ -14,7 +14,9 @@ export default function ProfilePage() {
 
   return (
     <section className="mx-auto max-w-lg">
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">Profile</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        Profile
+      </h1>
       <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <dl className="space-y-4 text-sm">
           <div>
@@ -27,7 +29,9 @@ export default function ProfilePage() {
           </div>
           <div>
             <dt className="text-slate-500">Role</dt>
-            <dd className="mt-1 font-medium capitalize text-slate-900">{user.role}</dd>
+            <dd className="mt-1 font-medium capitalize text-slate-900">
+              {user.role}
+            </dd>
           </div>
         </dl>
         <button

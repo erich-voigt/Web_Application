@@ -1,6 +1,15 @@
 export type ResourceType = "pdf" | "slides" | "text" | "video" | "3d-model";
 export type ResourceVisibility = "private" | "public";
-export interface Resource { id: string; name: string; type: ResourceType; ownerId: string; visibility: ResourceVisibility; path: string; createdAt: string; updatedAt: string; }
+export interface Resource {
+  id: string;
+  name: string;
+  type: ResourceType;
+  ownerId: string;
+  visibility: ResourceVisibility;
+  path: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
 /** A resource as shown to a specific user. Omits the storage path and adds display/access info. */
 export interface ResourceView extends Omit<Resource, "path"> {

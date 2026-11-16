@@ -39,33 +39,53 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T = unknown>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function api<T = unknown>(
+  path: string,
+  options: { method?: string; body?: unknown } = {},
+): Promise<T> {
   const token = getToken();
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method: options.method ?? "GET",
       headers: {
-        ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
+        ...(options.body !== undefined
+          ? { "Content-Type": "application/json" }
+          : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      body:
+        options.body !== undefined ? JSON.stringify(options.body) : undefined,
     });
   } catch {
-    throw new ApiError("Could not reach the server. Is the backend running?", 0);
+    throw new ApiError(
+      "Could not reach the server. Is the backend running?",
+      0,
+    );
   }
 
   if (response.status === 204) return undefined as T;
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new ApiError(data.error ?? "Request failed.", response.status, data.code);
+  if (!response.ok)
+    throw new ApiError(
+      data.error ?? "Request failed.",
+      response.status,
+      data.code,
+    );
   return data as T;
 }
 
 export const authApi = {
   login: (email: string, password: string) =>
-    api<{ token: string; user: User }>("/auth/login", { method: "POST", body: { email, password } }),
+    api<{ token: string; user: User }>("/auth/login", {
+      method: "POST",
+      body: { email, password },
+    }),
   register: (username: string, email: string, password: string) =>
-    api<{ user: User; message: string }>("/auth/register", { method: "POST", body: { username, email, password } }),
+    api<{ user: User; message: string }>("/auth/register", {
+      method: "POST",
+      body: { username, email, password },
+    }),
   logout: () => api<void>("/auth/logout", { method: "POST" }),
   me: () => api<{ user: User }>("/auth/me"),
 };
@@ -73,7 +93,8 @@ export const authApi = {
 export const usersApi = {
   list: () => api<{ users: User[] }>("/users"),
   listPending: () => api<{ users: User[] }>("/users/pending"),
-  approve: (id: string) => api<{ user: User }>(`/users/${id}/approve`, { method: "POST" }),
+  approve: (id: string) =>
+    api<{ user: User }>(`/users/${id}/approve`, { method: "POST" }),
   reject: (id: string) => api<void>(`/users/${id}/reject`, { method: "POST" }),
 };
 

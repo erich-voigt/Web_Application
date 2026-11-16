@@ -13,7 +13,11 @@ export function extractToken(request: Request): string | undefined {
   return header.slice("Bearer ".length).trim() || undefined;
 }
 
-export async function requireAuth(request: AuthenticatedRequest, response: Response, next: NextFunction): Promise<void> {
+export async function requireAuth(
+  request: AuthenticatedRequest,
+  response: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
     const token = extractToken(request);
     const user = token ? await getUserFromToken(token) : undefined;
@@ -30,9 +34,15 @@ export async function requireAuth(request: AuthenticatedRequest, response: Respo
 }
 
 export function requireRole(role: UserRole) {
-  return (request: AuthenticatedRequest, response: Response, next: NextFunction): void => {
+  return (
+    request: AuthenticatedRequest,
+    response: Response,
+    next: NextFunction,
+  ): void => {
     if (request.user?.role !== role) {
-      response.status(403).json({ error: "You do not have permission to do this." });
+      response
+        .status(403)
+        .json({ error: "You do not have permission to do this." });
       return;
     }
     next();
