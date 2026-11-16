@@ -1,0 +1,70 @@
+# ─── Dependencies ──────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ─── Build output ──────────────────────────────────────────────
+dist/
+build/
+out/
+*.tsbuildinfo
+.vite/
+.tsx/
+
+# ─── Environment & secrets ─────────────────────────────────────
+# Keep an .env.example (without real values) tracked if you add one.
+.env
+.env.*
+!.env.example
+
+# ─── Mock database ─────────────────────────────────────────────
+# backend/data/*.json is the prototype database + demo seed data and stays
+# tracked. Only the temporary files left by the atomic writer are ignored.
+backend/data/*.tmp
+backend/data/*.json.tmp
+
+# ─── Logs ──────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Test & coverage ───────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Caches ────────────────────────────────────────────────────
+.cache/
+.eslintcache
+.stylelintcache
+.npm/
+.parcel-cache/
+.turbo/
+
+# ─── Editors & IDEs ────────────────────────────────────────────
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# ─── OS files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ─── Misc ──────────────────────────────────────────────────────
+*.pid
+*.local
+*.tgz
