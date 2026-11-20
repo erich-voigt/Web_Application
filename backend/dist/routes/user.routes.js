@@ -1,8 +1,10 @@
 import { Router } from "express";
-import { approveUserAccount, listPendingUsers, listUsers, rejectUserAccount } from "../controllers/user.controller.js";
+import { approveUserAccount, listDirectory, listPendingUsers, listUsers, rejectUserAccount, } from "../controllers/user.controller.js";
 import { requireAuth, requireRole } from "../middleware/auth.middleware.js";
 const router = Router();
-// Everything under /api/users is admin-only.
+// Any logged-in user: names of approved users, to pick who to share a resource with.
+router.get("/directory", requireAuth, listDirectory);
+// Everything below is admin-only.
 router.use(requireAuth, requireRole("admin"));
 router.get("/", listUsers);
 router.get("/pending", listPendingUsers);

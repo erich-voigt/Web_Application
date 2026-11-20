@@ -1,6 +1,42 @@
 [
- {"id":"user-admin-001","username":"admin","email":"admin@example.com","password":"admin123","role":"admin","approved":true,"createdAt":"2026-11-16T09:00:00.000Z","updatedAt":"2026-11-16T09:00:00.000Z"},
- {"id":"user-demo-001","username":"alex","email":"alex@example.com","password":"demo123","role":"user","approved":true,"createdAt":"2026-11-16T09:05:00.000Z","updatedAt":"2026-11-16T09:05:00.000Z"},
- {"id":"user-demo-002","username":"sam","email":"sam@example.com","password":"demo123","role":"user","approved":true,"createdAt":"2026-11-16T09:10:00.000Z","updatedAt":"2026-11-16T09:10:00.000Z"},
- {"id":"user-pending-001","username":"jordan","email":"jordan@example.com","password":"demo123","role":"user","approved":false,"createdAt":"2026-11-16T09:15:00.000Z","updatedAt":"2026-11-16T09:15:00.000Z"}
+  {
+    "id": "user-admin-001",
+    "username": "admin",
+    "email": "admin@example.com",
+    "password": "admin123",
+    "role": "admin",
+    "approved": true,
+    "createdAt": "2026-11-16T09:00:00.000Z",
+    "updatedAt": "2026-11-16T09:00:00.000Z"
+  },
+  {
+    "id": "user-demo-001",
+    "username": "alex",
+    "email": "alex@example.com",
+    "password": "demo123",
+    "role": "user",
+    "approved": true,
+    "createdAt": "2026-11-16T09:05:00.000Z",
+    "updatedAt": "2026-11-16T09:05:00.000Z"
+  },
+  {
+    "id": "user-demo-002",
+    "username": "sam",
+    "email": "sam@example.com",
+    "password": "demo123",
+    "role": "user",
+    "approved": true,
+    "createdAt": "2026-11-16T09:10:00.000Z",
+    "updatedAt": "2026-11-16T09:10:00.000Z"
+  },
+  {
+    "id": "user-pending-001",
+    "username": "jordan",
+    "email": "jordan@example.com",
+    "password": "demo123",
+    "role": "user",
+    "approved": true,
+    "createdAt": "2026-11-16T09:15:00.000Z",
+    "updatedAt": "2026-11-20T09:38:54.455Z"
+  }
 ]

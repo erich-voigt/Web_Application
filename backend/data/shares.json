@@ -1,6 +1,26 @@
 [
- {"id":"share-001","resourceId":"resource-001","sharedWith":"user-demo-002","createdAt":"2026-11-16T11:00:00.000Z"},
- {"id":"share-002","resourceId":"resource-010","sharedWith":"user-demo-001","createdAt":"2026-11-16T11:00:00.000Z"},
- {"id":"share-003","resourceId":"resource-006","sharedWith":"user-demo-001","createdAt":"2026-11-16T11:00:00.000Z"},
- {"id":"share-004","resourceId":"resource-014","sharedWith":"user-demo-001","createdAt":"2026-11-16T11:00:00.000Z"}
+  {
+    "id": "share-001",
+    "resourceId": "resource-001",
+    "sharedWith": "user-demo-002",
+    "createdAt": "2026-11-16T11:00:00.000Z"
+  },
+  {
+    "id": "share-002",
+    "resourceId": "resource-010",
+    "sharedWith": "user-demo-001",
+    "createdAt": "2026-11-16T11:00:00.000Z"
+  },
+  {
+    "id": "share-003",
+    "resourceId": "resource-006",
+    "sharedWith": "user-demo-001",
+    "createdAt": "2026-11-16T11:00:00.000Z"
+  },
+  {
+    "id": "share-004",
+    "resourceId": "resource-014",
+    "sharedWith": "user-demo-001",
+    "createdAt": "2026-11-16T11:00:00.000Z"
+  }
 ]

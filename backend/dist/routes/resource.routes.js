@@ -1,7 +1,14 @@
-import { Router } from "express";
-import { listResources } from "../controllers/resource.controller.js";
+import express, { Router } from "express";
+import { getSharing, listResources, removeResource, renameResource, updateSharing, uploadResource, } from "../controllers/resource.controller.js";
+import { MAX_UPLOAD_BYTES } from "../config/storage.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 const router = Router();
 router.use(requireAuth);
 router.get("/", listResources);
+// The file itself is sent as the raw request body (no multipart library needed).
+router.post("/", express.raw({ type: "application/octet-stream", limit: MAX_UPLOAD_BYTES }), uploadResource);
+router.patch("/:id", renameResource);
+router.delete("/:id", removeResource);
+router.get("/:id/sharing", getSharing);
+router.put("/:id/sharing", updateSharing);
 export default router;

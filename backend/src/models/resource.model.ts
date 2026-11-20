@@ -7,7 +7,12 @@ import type {
   ResourceVisibility,
 } from "../types/resource.types.js";
 import type { User } from "../types/user.types.js";
-import { findAllShares } from "./share.model.js";
+import {
+  deleteSharesForResource,
+  findAllShares,
+  findSharesForResource,
+} from "./share.model.js";
+import { removeFile } from "./storage.model.js";
 import { findAllUsers } from "./user.model.js";
 export interface CreateResourceInput {
   name: string;
@@ -77,6 +82,58 @@ export async function deleteResource(id: string): Promise<boolean> {
   return true;
 }
 
+export type ResourceAccess = "manage" | "view" | "none";
+
+/** What the user may do with a resource: admins and owners manage it; others only view public or shared ones. */
+export async function getAccess(
+  user: User,
+  resource: Resource,
+): Promise<ResourceAccess> {
+  if (user.role === "admin" || resource.ownerId === user.id) return "manage";
+  if (resource.visibility === "public") return "view";
+  const shares = await findSharesForResource(resource.id);
+  return shares.some((s) => s.sharedWith === user.id) ? "view" : "none";
+}
+
+interface ViewContext {
+  sharedWithUser: Set<string>;
+  names: Map<string, string>;
+}
+
+async function loadViewContext(user: User): Promise<ViewContext> {
+  const [shares, users] = await Promise.all([findAllShares(), findAllUsers()]);
+  return {
+    sharedWithUser: new Set(
+      shares.filter((s) => s.sharedWith === user.id).map((s) => s.resourceId),
+    ),
+    names: new Map(users.map((u) => [u.id, u.username])),
+  };
+}
+
+function toResourceView(
+  resource: Resource,
+  user: User,
+  { sharedWithUser, names }: ViewContext,
+): ResourceView {
+  const { path: _path, ...rest } = resource;
+  const isOwn = resource.ownerId === user.id;
+  return {
+    ...rest,
+    ownerName: names.get(resource.ownerId) ?? "Unknown user",
+    isOwn,
+    isSharedWithMe: !isOwn && sharedWithUser.has(resource.id),
+    canManage: isOwn || user.role === "admin",
+  };
+}
+
+/** One resource as the given user sees it. The caller must already have checked access. */
+export async function toViewFor(
+  user: User,
+  resource: Resource,
+): Promise<ResourceView> {
+  return toResourceView(resource, user, await loadViewContext(user));
+}
+
 /**
  * Every resource the given user is allowed to see, newest first.
  * Admins see everything; standard users see their own, public, and directly shared resources.
@@ -84,28 +141,25 @@ export async function deleteResource(id: string): Promise<boolean> {
 export async function findResourcesVisibleTo(
   user: User,
 ): Promise<ResourceView[]> {
-  const [resources, shares, users] = await Promise.all([
+  const [resources, context] = await Promise.all([
     findAllResources(),
-    findAllShares(),
-    findAllUsers(),
+    loadViewContext(user),
   ]);
-  const sharedWithUser = new Set(
-    shares.filter((s) => s.sharedWith === user.id).map((s) => s.resourceId),
-  );
-  const names = new Map(users.map((u) => [u.id, u.username]));
   return resources
     .filter(
       (r) =>
         user.role === "admin" ||
         r.ownerId === user.id ||
         r.visibility === "public" ||
-        sharedWithUser.has(r.id),
+        context.sharedWithUser.has(r.id),
     )
-    .map(({ path: _path, ...r }): ResourceView => ({
-      ...r,
-      ownerName: names.get(r.ownerId) ?? "Unknown user",
-      isOwn: r.ownerId === user.id,
-      isSharedWithMe: r.ownerId !== user.id && sharedWithUser.has(r.id),
-    }))
+    .map((r) => toResourceView(r, user, context))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
+/** Deletes the resource, its shares and its stored file. */
+export async function deleteResourceAndData(resource: Resource): Promise<void> {
+  await deleteResource(resource.id);
+  await deleteSharesForResource(resource.id);
+  await removeFile(resource.path);
 }

@@ -19,6 +19,19 @@ export async function listUsers(
   });
 }
 
+/** Minimal user list for the share dialog: ids and usernames only, never emails. */
+export async function listDirectory(
+  _request: Request,
+  response: Response,
+): Promise<void> {
+  const users = await findApprovedUsers();
+  response.json({
+    users: users
+      .map(({ id, username }) => ({ id, username }))
+      .sort((a, b) => a.username.localeCompare(b.username)),
+  });
+}
+
 export async function listPendingUsers(
   _request: Request,
   response: Response,

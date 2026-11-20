@@ -24,7 +24,9 @@ export async function requireAuth(request, response, next) {
 export function requireRole(role) {
     return (request, response, next) => {
         if (request.user?.role !== role) {
-            response.status(403).json({ error: "You do not have permission to do this." });
+            response
+                .status(403)
+                .json({ error: "You do not have permission to do this." });
             return;
         }
         next();

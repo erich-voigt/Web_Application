@@ -20,7 +20,9 @@ export async function readCollection(collection) {
 }
 export async function writeCollection(collection, records) {
     const previous = writeQueues.get(collection) ?? Promise.resolve();
-    const current = previous.catch(() => undefined).then(async () => {
+    const current = previous
+        .catch(() => undefined)
+        .then(async () => {
         await mkdir(dataDirectory, { recursive: true });
         const filePath = collectionFiles[collection];
         const temp = `${filePath}.tmp`;

@@ -1,17 +1,172 @@
 [
- {"id":"resource-001","name":"Introduction to Biology.pdf","type":"pdf","ownerId":"user-demo-001","visibility":"private","path":"/mock/uploads/introduction-to-biology.pdf","createdAt":"2026-11-16T10:00:00.000Z","updatedAt":"2026-11-16T10:00:00.000Z"},
- {"id":"resource-002","name":"Project Presentation.pptx","type":"slides","ownerId":"user-demo-001","visibility":"public","path":"/mock/uploads/project-presentation.pptx","createdAt":"2026-11-16T10:10:00.000Z","updatedAt":"2026-11-16T10:10:00.000Z"},
- {"id":"resource-003","name":"Research Notes.txt","type":"text","ownerId":"user-demo-002","visibility":"private","path":"/mock/uploads/research-notes.txt","createdAt":"2026-11-16T10:20:00.000Z","updatedAt":"2026-11-16T10:20:00.000Z"},
- {"id":"resource-004","name":"Cell Division.mp4","type":"video","ownerId":"user-demo-002","visibility":"public","path":"/mock/uploads/cell-division.mp4","createdAt":"2026-11-16T10:30:00.000Z","updatedAt":"2026-11-16T10:30:00.000Z"},
- {"id":"resource-005","name":"Molecule Model.glb","type":"3d-model","ownerId":"user-demo-001","visibility":"private","path":"/mock/uploads/molecule-model.glb","createdAt":"2026-11-16T10:40:00.000Z","updatedAt":"2026-11-16T10:40:00.000Z"},
- {"id":"resource-006","name":"Lecture Slides.pptx","type":"slides","ownerId":"user-demo-002","visibility":"private","path":"/mock/uploads/lecture-slides.pptx","createdAt":"2026-11-16T10:50:00.000Z","updatedAt":"2026-11-16T10:50:00.000Z"},
- {"id":"resource-007","name":"Lab Safety Guide.pdf","type":"pdf","ownerId":"user-demo-002","visibility":"public","path":"/mock/uploads/lab-safety-guide.pdf","createdAt":"2026-11-16T11:00:00.000Z","updatedAt":"2026-11-16T11:00:00.000Z"},
- {"id":"resource-008","name":"Meeting Minutes.txt","type":"text","ownerId":"user-demo-001","visibility":"public","path":"/mock/uploads/meeting-minutes.txt","createdAt":"2026-11-16T11:10:00.000Z","updatedAt":"2026-11-16T11:10:00.000Z"},
- {"id":"resource-009","name":"Experiment Recording.mp4","type":"video","ownerId":"user-demo-001","visibility":"private","path":"/mock/uploads/experiment-recording.mp4","createdAt":"2026-11-16T11:20:00.000Z","updatedAt":"2026-11-16T11:20:00.000Z"},
- {"id":"resource-010","name":"Heart Anatomy.glb","type":"3d-model","ownerId":"user-demo-002","visibility":"private","path":"/mock/uploads/heart-anatomy.glb","createdAt":"2026-11-16T11:30:00.000Z","updatedAt":"2026-11-16T11:30:00.000Z"},
- {"id":"resource-011","name":"Thesis Draft.pdf","type":"pdf","ownerId":"user-demo-001","visibility":"private","path":"/mock/uploads/thesis-draft.pdf","createdAt":"2026-11-16T11:40:00.000Z","updatedAt":"2026-11-16T11:40:00.000Z"},
- {"id":"resource-012","name":"Admin Handbook.pdf","type":"pdf","ownerId":"user-admin-001","visibility":"private","path":"/mock/uploads/admin-handbook.pdf","createdAt":"2026-11-16T11:50:00.000Z","updatedAt":"2026-11-16T11:50:00.000Z"},
- {"id":"resource-013","name":"Onboarding Video.mp4","type":"video","ownerId":"user-admin-001","visibility":"public","path":"/mock/uploads/onboarding-video.mp4","createdAt":"2026-11-16T12:00:00.000Z","updatedAt":"2026-11-16T12:00:00.000Z"},
- {"id":"resource-014","name":"Budget Overview.pptx","type":"slides","ownerId":"user-demo-002","visibility":"private","path":"/mock/uploads/budget-overview.pptx","createdAt":"2026-11-16T12:10:00.000Z","updatedAt":"2026-11-16T12:10:00.000Z"},
- {"id":"resource-015","name":"Engine Assembly.stl","type":"3d-model","ownerId":"user-demo-001","visibility":"public","path":"/mock/uploads/engine-assembly.stl","createdAt":"2026-11-16T12:20:00.000Z","updatedAt":"2026-11-16T12:20:00.000Z"}
+  {
+    "id": "resource-001",
+    "name": "Introduction to Biology.pdf",
+    "type": "pdf",
+    "ownerId": "user-demo-001",
+    "visibility": "private",
+    "path": "/mock/uploads/introduction-to-biology.pdf",
+    "createdAt": "2026-11-16T10:00:00.000Z",
+    "updatedAt": "2026-11-16T10:00:00.000Z"
+  },
+  {
+    "id": "resource-002",
+    "name": "Project Presentation.pptx",
+    "type": "slides",
+    "ownerId": "user-demo-001",
+    "visibility": "public",
+    "path": "/mock/uploads/project-presentation.pptx",
+    "createdAt": "2026-11-16T10:10:00.000Z",
+    "updatedAt": "2026-11-16T10:10:00.000Z"
+  },
+  {
+    "id": "resource-003",
+    "name": "Research Notes.txt",
+    "type": "text",
+    "ownerId": "user-demo-002",
+    "visibility": "private",
+    "path": "/mock/uploads/research-notes.txt",
+    "createdAt": "2026-11-16T10:20:00.000Z",
+    "updatedAt": "2026-11-16T10:20:00.000Z"
+  },
+  {
+    "id": "resource-004",
+    "name": "Cell Division.mp4",
+    "type": "video",
+    "ownerId": "user-demo-002",
+    "visibility": "public",
+    "path": "/mock/uploads/cell-division.mp4",
+    "createdAt": "2026-11-16T10:30:00.000Z",
+    "updatedAt": "2026-11-16T10:30:00.000Z"
+  },
+  {
+    "id": "resource-005",
+    "name": "Molecule Model.glb",
+    "type": "3d-model",
+    "ownerId": "user-demo-001",
+    "visibility": "private",
+    "path": "/mock/uploads/molecule-model.glb",
+    "createdAt": "2026-11-16T10:40:00.000Z",
+    "updatedAt": "2026-11-16T10:40:00.000Z"
+  },
+  {
+    "id": "resource-006",
+    "name": "Lecture Slides.pptx",
+    "type": "slides",
+    "ownerId": "user-demo-002",
+    "visibility": "private",
+    "path": "/mock/uploads/lecture-slides.pptx",
+    "createdAt": "2026-11-16T10:50:00.000Z",
+    "updatedAt": "2026-11-16T10:50:00.000Z"
+  },
+  {
+    "id": "resource-007",
+    "name": "Lab Safety Guide.pdf",
+    "type": "pdf",
+    "ownerId": "user-demo-002",
+    "visibility": "public",
+    "path": "/mock/uploads/lab-safety-guide.pdf",
+    "createdAt": "2026-11-16T11:00:00.000Z",
+    "updatedAt": "2026-11-16T11:00:00.000Z"
+  },
+  {
+    "id": "resource-008",
+    "name": "Meeting Minutes.txt",
+    "type": "text",
+    "ownerId": "user-demo-001",
+    "visibility": "public",
+    "path": "/mock/uploads/meeting-minutes.txt",
+    "createdAt": "2026-11-16T11:10:00.000Z",
+    "updatedAt": "2026-11-16T11:10:00.000Z"
+  },
+  {
+    "id": "resource-009",
+    "name": "Experiment Recording.mp4",
+    "type": "video",
+    "ownerId": "user-demo-001",
+    "visibility": "private",
+    "path": "/mock/uploads/experiment-recording.mp4",
+    "createdAt": "2026-11-16T11:20:00.000Z",
+    "updatedAt": "2026-11-16T11:20:00.000Z"
+  },
+  {
+    "id": "resource-010",
+    "name": "Heart Anatomy.glb",
+    "type": "3d-model",
+    "ownerId": "user-demo-002",
+    "visibility": "private",
+    "path": "/mock/uploads/heart-anatomy.glb",
+    "createdAt": "2026-11-16T11:30:00.000Z",
+    "updatedAt": "2026-11-16T11:30:00.000Z"
+  },
+  {
+    "id": "resource-011",
+    "name": "Thesis Draft.pdf",
+    "type": "pdf",
+    "ownerId": "user-demo-001",
+    "visibility": "private",
+    "path": "/mock/uploads/thesis-draft.pdf",
+    "createdAt": "2026-11-16T11:40:00.000Z",
+    "updatedAt": "2026-11-16T11:40:00.000Z"
+  },
+  {
+    "id": "resource-012",
+    "name": "Admin Handbook.pdf",
+    "type": "pdf",
+    "ownerId": "user-admin-001",
+    "visibility": "private",
+    "path": "/mock/uploads/admin-handbook.pdf",
+    "createdAt": "2026-11-16T11:50:00.000Z",
+    "updatedAt": "2026-11-16T11:50:00.000Z"
+  },
+  {
+    "id": "resource-013",
+    "name": "Onboarding Video.mp4",
+    "type": "video",
+    "ownerId": "user-admin-001",
+    "visibility": "public",
+    "path": "/mock/uploads/onboarding-video.mp4",
+    "createdAt": "2026-11-16T12:00:00.000Z",
+    "updatedAt": "2026-11-16T12:00:00.000Z"
+  },
+  {
+    "id": "resource-014",
+    "name": "Budget Overview.pptx",
+    "type": "slides",
+    "ownerId": "user-demo-002",
+    "visibility": "private",
+    "path": "/mock/uploads/budget-overview.pptx",
+    "createdAt": "2026-11-16T12:10:00.000Z",
+    "updatedAt": "2026-11-16T12:10:00.000Z"
+  },
+  {
+    "id": "resource-015",
+    "name": "Engine Assembly.stl",
+    "type": "3d-model",
+    "ownerId": "user-demo-001",
+    "visibility": "public",
+    "path": "/mock/uploads/engine-assembly.stl",
+    "createdAt": "2026-11-16T12:20:00.000Z",
+    "updatedAt": "2026-11-16T12:20:00.000Z"
+  },
+  {
+    "id": "69520ade-376a-48aa-91a9-55577c0f22cb",
+    "name": "HELP.md",
+    "type": "text",
+    "ownerId": "user-admin-001",
+    "visibility": "private",
+    "path": "/mock/uploads/e686bf10-4dbc-46e3-8187-dad5125f5cbe-HELP.md",
+    "createdAt": "2026-11-20T09:45:00.457Z",
+    "updatedAt": "2026-11-20T09:45:00.457Z"
+  },
+  {
+    "id": "bd25e2b7-af53-44d3-87d6-bcae0ecb7229",
+    "name": "HELP.md",
+    "type": "text",
+    "ownerId": "user-admin-001",
+    "visibility": "private",
+    "path": "/mock/uploads/ab37fae1-8563-4106-a1c5-8267219c0e08-HELP.md",
+    "createdAt": "2026-11-20T09:45:33.871Z",
+    "updatedAt": "2026-11-20T09:45:33.871Z"
+  }
 ]

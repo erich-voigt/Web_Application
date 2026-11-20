@@ -18,4 +18,6 @@ export interface ResourceView extends Omit<Resource, "path"> {
   isOwn: boolean;
   /** Someone else shared this resource directly with the viewing user. */
   isSharedWithMe: boolean;
+  /** The viewing user may rename, share and delete it (owner, or any admin). */
+  canManage: boolean;
 }

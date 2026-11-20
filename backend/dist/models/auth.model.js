@@ -1,11 +1,11 @@
 import { createUser, findUserByEmail, findUserById } from "./user.model.js";
-import { createSession, deleteSession, findSessionUserId } from "./session.model.js";
+import { createSession, deleteSession, findSessionUserId, } from "./session.model.js";
 export function toPublicUser(user) {
     const { password: _password, ...publicUser } = user;
     return publicUser;
 }
 // NOTE: passwords are stored and compared in plaintext on purpose (prototype only).
-export async function login({ email, password }) {
+export async function login({ email, password, }) {
     const user = await findUserByEmail(email);
     if (!user || user.password !== password)
         return { ok: false, reason: "invalid_credentials" };

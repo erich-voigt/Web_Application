@@ -40,3 +40,39 @@ export async function deleteShare(id: string): Promise<boolean> {
   await writeCollection("shares", remaining);
   return true;
 }
+
+export async function deleteSharesForResource(
+  resourceId: string,
+): Promise<void> {
+  const shares = await findAllShares();
+  const remaining = shares.filter((s) => s.resourceId !== resourceId);
+  if (remaining.length !== shares.length)
+    await writeCollection("shares", remaining);
+}
+
+/**
+ * Makes the resource shared with exactly the given users: keeps existing
+ * shares for users still in the list, adds new ones, removes the rest.
+ */
+export async function replaceSharesForResource(
+  resourceId: string,
+  userIds: string[],
+): Promise<Share[]> {
+  const shares = await findAllShares();
+  const wanted = new Set(userIds);
+  const others = shares.filter((s) => s.resourceId !== resourceId);
+  const current = shares.filter((s) => s.resourceId === resourceId);
+  const kept = current.filter((s) => wanted.has(s.sharedWith));
+  const keptUserIds = new Set(kept.map((s) => s.sharedWith));
+  const now = new Date().toISOString();
+  const added: Share[] = [...wanted]
+    .filter((userId) => !keptUserIds.has(userId))
+    .map((sharedWith) => ({
+      id: randomUUID(),
+      resourceId,
+      sharedWith,
+      createdAt: now,
+    }));
+  await writeCollection("shares", [...others, ...kept, ...added]);
+  return [...kept, ...added];
+}

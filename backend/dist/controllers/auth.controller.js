@@ -30,7 +30,9 @@ export async function registerUser(request, response) {
     const email = text(request.body?.email);
     const password = typeof request.body?.password === "string" ? request.body.password : "";
     if (!username || !email || !password) {
-        response.status(400).json({ error: "Username, email and password are required." });
+        response
+            .status(400)
+            .json({ error: "Username, email and password are required." });
         return;
     }
     if (!EMAIL_PATTERN.test(email)) {
@@ -38,7 +40,9 @@ export async function registerUser(request, response) {
         return;
     }
     if (password.length < 6) {
-        response.status(400).json({ error: "Password must be at least 6 characters." });
+        response
+            .status(400)
+            .json({ error: "Password must be at least 6 characters." });
         return;
     }
     try {
@@ -50,7 +54,11 @@ export async function registerUser(request, response) {
     }
     catch (error) {
         // The user model throws a readable message for duplicate email/username.
-        response.status(409).json({ error: error instanceof Error ? error.message : "Could not create account." });
+        response
+            .status(409)
+            .json({
+            error: error instanceof Error ? error.message : "Could not create account.",
+        });
     }
 }
 export function logoutUser(request, response) {

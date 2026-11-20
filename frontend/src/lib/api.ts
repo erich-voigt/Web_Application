@@ -10,6 +10,11 @@ export interface User {
   updatedAt: string;
 }
 
+export interface DirectoryUser {
+  id: string;
+  username: string;
+}
+
 const TOKEN_KEY = "auth_token";
 
 export function getToken(): string | null {
@@ -41,7 +46,7 @@ export class ApiError extends Error {
 
 export async function api<T = unknown>(
   path: string,
-  options: { method?: string; body?: unknown } = {},
+  options: { method?: string; body?: unknown; file?: File } = {},
 ): Promise<T> {
   const token = getToken();
   let response: Response;
@@ -49,13 +54,16 @@ export async function api<T = unknown>(
     response = await fetch(`/api${path}`, {
       method: options.method ?? "GET",
       headers: {
-        ...(options.body !== undefined
-          ? { "Content-Type": "application/json" }
-          : {}),
+        ...(options.file
+          ? { "Content-Type": "application/octet-stream" }
+          : options.body !== undefined
+            ? { "Content-Type": "application/json" }
+            : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body:
-        options.body !== undefined ? JSON.stringify(options.body) : undefined,
+        options.file ??
+        (options.body !== undefined ? JSON.stringify(options.body) : undefined),
     });
   } catch {
     throw new ApiError(
@@ -95,6 +103,8 @@ export const usersApi = {
   listPending: () => api<{ users: User[] }>("/users/pending"),
   approve: (id: string) =>
     api<{ user: User }>(`/users/${id}/approve`, { method: "POST" }),
+  /** Names of all approved users, for choosing who to share with. */
+  directory: () => api<{ users: DirectoryUser[] }>("/users/directory"),
   reject: (id: string) => api<void>(`/users/${id}/reject`, { method: "POST" }),
 };
 
@@ -110,10 +120,40 @@ export interface Resource {
   visibility: ResourceVisibility;
   isOwn: boolean;
   isSharedWithMe: boolean;
+  /** The current user may rename, share and delete it (owner, or admin). */
+  canManage: boolean;
   createdAt: string;
   updatedAt: string;
 }
 
+export interface Sharing {
+  visibility: ResourceVisibility;
+  /** Ids of the users the resource is shared with. */
+  sharedWith: string[];
+}
+
 export const resourcesApi = {
   list: () => api<{ resources: Resource[] }>("/resources"),
+  /** Uploads a file; the new resource is private and unshared. */
+  upload: (file: File) =>
+    api<{ resource: Resource }>(
+      `/resources?name=${encodeURIComponent(file.name)}`,
+      { method: "POST", file },
+    ),
+  rename: (id: string, name: string) =>
+    api<{ resource: Resource }>(`/resources/${id}`, {
+      method: "PATCH",
+      body: { name },
+    }),
+  remove: (id: string) => api<void>(`/resources/${id}`, { method: "DELETE" }),
+  getSharing: (id: string) => api<Sharing>(`/resources/${id}/sharing`),
+  setSharing: (
+    id: string,
+    visibility: ResourceVisibility,
+    sharedWith: string[],
+  ) =>
+    api<{ resource: Resource; sharedWith: string[] }>(
+      `/resources/${id}/sharing`,
+      { method: "PUT", body: { visibility, sharedWith } },
+    ),
 };

@@ -12,12 +12,30 @@ import {
 } from "../lib/resourceFilters";
 import type { AccessFilter, FilterState } from "../lib/resourceFilters";
 import type { ResourceType } from "../lib/api";
+import {
+  MAX_UPLOAD_MB,
+  SUPPORTED_EXTENSIONS_LABEL,
+  detectResourceType,
+} from "../lib/fileTypes";
+import DeleteDialog from "./DeleteDialog";
+import RenameDialog from "./RenameDialog";
+import ResourceRow from "./ResourceRow";
+import ShareDialog from "./ShareDialog";
+import UploadButton from "./UploadButton";
 
 const selectClass =
   "rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 
+type Dialog = { kind: "rename" | "share" | "delete"; resource: Resource };
+type Notice = { kind: "success" | "error"; text: string };
+
+function newestFirst(list: Resource[]): Resource[] {
+  return [...list].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
+
 /**
- * The resource browser: type tabs + access filters + list. Read-only for now.
+ * The resource browser: type tabs, access filters and the list. Selecting a
+ * resource reveals its actions (rename, share, delete); the toolbar uploads.
  * Admin mode (pass `users`) adds a sidebar to browse the resources of each user.
  */
 export default function ResourcesView({
@@ -32,6 +50,10 @@ export default function ResourcesView({
   const [tab, setTab] = useState<ResourceType>("pdf");
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
   const [userQuery, setUserQuery] = useState("");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     resourcesApi
@@ -45,6 +67,13 @@ export default function ResourcesView({
         ),
       );
   }, []);
+
+  // Success messages fade away on their own; errors stay until dismissed.
+  useEffect(() => {
+    if (notice?.kind !== "success") return;
+    const timer = setTimeout(() => setNotice(null), 6000);
+    return () => clearTimeout(timer);
+  }, [notice]);
 
   const filtered = useMemo(
     () => (resources ? applyFilters(resources, filters) : []),
@@ -85,6 +114,63 @@ export default function ResourcesView({
   );
   const activeTab = RESOURCE_TABS.find((t) => t.type === tab)!;
 
+  function changeTab(type: ResourceType) {
+    setTab(type);
+    setSelectedId(null);
+  }
+
+  function replaceResource(updated: Resource) {
+    setResources((current) =>
+      current
+        ? newestFirst(current.map((r) => (r.id === updated.id ? updated : r)))
+        : current,
+    );
+  }
+
+  async function handleUpload(file: File) {
+    setNotice(null);
+    const type = detectResourceType(file.name);
+    if (!type) {
+      setNotice({
+        kind: "error",
+        text: `"${file.name}" can't be uploaded. Supported types: ${SUPPORTED_EXTENSIONS_LABEL}.`,
+      });
+      return;
+    }
+    if (file.size === 0) {
+      setNotice({ kind: "error", text: `"${file.name}" is empty.` });
+      return;
+    }
+    if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+      setNotice({
+        kind: "error",
+        text: `"${file.name}" is too large (maximum ${MAX_UPLOAD_MB} MB).`,
+      });
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const { resource } = await resourcesApi.upload(file);
+      setResources((current) => newestFirst([resource, ...(current ?? [])]));
+      // Jump to the new file: right tab, no filter that could hide it.
+      setFilters(DEFAULT_FILTERS);
+      setTab(resource.type);
+      setSelectedId(resource.id);
+      setNotice({
+        kind: "success",
+        text: `Uploaded "${resource.name}". It is private until you share it.`,
+      });
+    } catch (reason) {
+      setNotice({
+        kind: "error",
+        text: reason instanceof ApiError ? reason.message : "Upload failed.",
+      });
+    } finally {
+      setUploading(false);
+    }
+  }
+
   function setAccess(access: AccessFilter) {
     setFilters((current) => ({
       ...current,
@@ -107,18 +193,51 @@ export default function ResourcesView({
 
   const main = (
     <div className="min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm">
-      {isAdmin && (
-        <div className="border-b border-slate-100 px-5 pt-4">
-          <p className="text-sm text-slate-500">
-            Showing{" "}
-            <span className="font-semibold text-slate-900">
-              {selectedPerson
-                ? `${selectedPerson.name}'s resources`
-                : "resources from all users"}
-            </span>
-          </p>
+      {/* Toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
+        <p className="text-sm text-slate-500">
+          {isAdmin ? (
+            <>
+              Showing{" "}
+              <span className="font-semibold text-slate-900">
+                {selectedPerson
+                  ? `${selectedPerson.name}'s resources`
+                  : "resources from all users"}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="font-semibold text-slate-900">
+                {filtered.length}
+              </span>{" "}
+              {filtered.length === 1 ? "resource" : "resources"}
+            </>
+          )}
+        </p>
+        <UploadButton busy={uploading} onFile={handleUpload} />
+      </div>
+
+      {notice && (
+        <div
+          role={notice.kind === "error" ? "alert" : "status"}
+          className={`flex items-start justify-between gap-3 px-5 py-3 text-sm ${
+            notice.kind === "error"
+              ? "bg-red-50 text-red-700"
+              : "bg-emerald-50 text-emerald-800"
+          }`}
+        >
+          <span>{notice.text}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            aria-label="Dismiss message"
+            className="font-semibold leading-none opacity-70 hover:opacity-100"
+          >
+            ×
+          </button>
         </div>
       )}
+
       {/* Type tabs */}
       <div
         role="tablist"
@@ -132,7 +251,7 @@ export default function ResourcesView({
               key={type}
               role="tab"
               aria-selected={selected}
-              onClick={() => setTab(type)}
+              onClick={() => changeTab(type)}
               className={`-mb-px flex items-center gap-2 whitespace-nowrap rounded-t-lg border-b-2 px-4 py-2.5 text-sm font-medium transition ${
                 selected
                   ? "border-indigo-600 text-indigo-700"
@@ -223,9 +342,62 @@ export default function ResourcesView({
               resource={resource}
               badge={activeTab.badge}
               showOwnerAlways={isAdmin}
+              selected={resource.id === selectedId}
+              onSelect={() =>
+                setSelectedId((id) => (id === resource.id ? null : resource.id))
+              }
+              onRename={() => setDialog({ kind: "rename", resource })}
+              onShare={() => setDialog({ kind: "share", resource })}
+              onDelete={() => setDialog({ kind: "delete", resource })}
             />
           ))}
         </ul>
+      )}
+
+      {dialog?.kind === "rename" && (
+        <RenameDialog
+          resource={dialog.resource}
+          onClose={() => setDialog(null)}
+          onRenamed={(updated) => {
+            replaceResource(updated);
+            setDialog(null);
+            setNotice({
+              kind: "success",
+              text: `Renamed to "${updated.name}".`,
+            });
+          }}
+        />
+      )}
+      {dialog?.kind === "share" && (
+        <ShareDialog
+          resource={dialog.resource}
+          onClose={() => setDialog(null)}
+          onSaved={(updated) => {
+            replaceResource(updated);
+            setDialog(null);
+            setNotice({
+              kind: "success",
+              text: `Sharing updated for "${updated.name}".`,
+            });
+          }}
+        />
+      )}
+      {dialog?.kind === "delete" && (
+        <DeleteDialog
+          resource={dialog.resource}
+          onClose={() => setDialog(null)}
+          onDeleted={(id) => {
+            setResources((current) =>
+              current ? current.filter((r) => r.id !== id) : current,
+            );
+            setSelectedId(null);
+            setDialog(null);
+            setNotice({
+              kind: "success",
+              text: `Deleted "${dialog.resource.name}".`,
+            });
+          }}
+        />
       )}
     </div>
   );
@@ -319,52 +491,6 @@ function UserButton({
           {count}
         </span>
       </button>
-    </li>
-  );
-}
-
-function ResourceRow({
-  resource,
-  badge,
-  showOwnerAlways,
-}: {
-  resource: Resource;
-  badge: string;
-  showOwnerAlways: boolean;
-}) {
-  const isPublic = resource.visibility === "public";
-  return (
-    <li className="flex items-center gap-4 px-5 py-3.5 transition hover:bg-slate-50">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700">
-        {badge}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-medium text-slate-900">{resource.name}</p>
-        <p className="mt-0.5 text-sm text-slate-500">
-          {resource.isOwn
-            ? showOwnerAlways
-              ? `${resource.ownerName} (you)`
-              : "You"
-            : resource.ownerName}
-          {resource.isSharedWithMe && !showOwnerAlways
-            ? " shared this with you"
-            : ""}
-          {" · updated "}
-          {new Date(resource.updatedAt).toLocaleDateString()}
-        </p>
-      </div>
-      <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
-        {resource.isSharedWithMe && (
-          <span className="rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700">
-            Shared with you
-          </span>
-        )}
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${isPublic ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}
-        >
-          {isPublic ? "Public" : "Private"}
-        </span>
-      </div>
     </li>
   );
 }
