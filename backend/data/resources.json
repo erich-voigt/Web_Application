@@ -168,5 +168,15 @@
     "path": "/mock/uploads/ab37fae1-8563-4106-a1c5-8267219c0e08-HELP.md",
     "createdAt": "2026-11-20T09:45:33.871Z",
     "updatedAt": "2026-11-20T09:45:33.871Z"
+  },
+  {
+    "id": "d1ed6e09-b399-403d-95d5-8549b53c3f8b",
+    "name": "HELP.md",
+    "type": "text",
+    "ownerId": "user-admin-001",
+    "visibility": "private",
+    "path": "/mock/uploads/684fbe80-2d96-429c-95d8-d66f24c4c062-HELP.md",
+    "createdAt": "2026-12-17T01:24:59.749Z",
+    "updatedAt": "2026-12-17T01:24:59.749Z"
   }
 ]

@@ -17,6 +17,7 @@ import {
   SUPPORTED_EXTENSIONS_LABEL,
   detectResourceType,
 } from "../lib/fileTypes";
+import { downloadResource } from "../lib/download";
 import DeleteDialog from "./DeleteDialog";
 import RenameDialog from "./RenameDialog";
 import ResourceRow from "./ResourceRow";
@@ -54,6 +55,7 @@ export default function ResourcesView({
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   useEffect(() => {
     resourcesApi
@@ -125,6 +127,26 @@ export default function ResourcesView({
         ? newestFirst(current.map((r) => (r.id === updated.id ? updated : r)))
         : current,
     );
+  }
+
+  async function handleDownload(resource: Resource) {
+    setNotice(null);
+    setDownloadingId(resource.id);
+    try {
+      await downloadResource(resource);
+    } catch (reason) {
+      setNotice({
+        kind: "error",
+        text:
+          reason instanceof ApiError
+            ? reason.code === "FILE_MISSING"
+              ? `The file for "${resource.name}" is not in storage. It may need to be uploaded again.`
+              : reason.message
+            : "The download failed.",
+      });
+    } finally {
+      setDownloadingId(null);
+    }
   }
 
   async function handleUpload(file: File) {
@@ -343,9 +365,11 @@ export default function ResourcesView({
               badge={activeTab.badge}
               showOwnerAlways={isAdmin}
               selected={resource.id === selectedId}
+              downloading={resource.id === downloadingId}
               onSelect={() =>
                 setSelectedId((id) => (id === resource.id ? null : resource.id))
               }
+              onDownload={() => handleDownload(resource)}
               onRename={() => setDialog({ kind: "rename", resource })}
               onShare={() => setDialog({ kind: "share", resource })}
               onDelete={() => setDialog({ kind: "delete", resource })}

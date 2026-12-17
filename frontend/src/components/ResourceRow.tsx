@@ -1,5 +1,9 @@
 import type { Resource } from "../lib/api";
-import { dangerOutlineButtonSmall, secondaryButtonSmall } from "./ui";
+import {
+  dangerOutlineButtonSmall,
+  primaryButtonSmall,
+  secondaryButtonSmall,
+} from "./ui";
 
 /** One resource in the list. Selecting it reveals its management actions. */
 export default function ResourceRow({
@@ -7,7 +11,9 @@ export default function ResourceRow({
   badge,
   showOwnerAlways,
   selected,
+  downloading,
   onSelect,
+  onDownload,
   onRename,
   onShare,
   onDelete,
@@ -16,7 +22,9 @@ export default function ResourceRow({
   badge: string;
   showOwnerAlways: boolean;
   selected: boolean;
+  downloading: boolean;
   onSelect: () => void;
+  onDownload: () => void;
   onRename: () => void;
   onShare: () => void;
   onDelete: () => void;
@@ -66,6 +74,14 @@ export default function ResourceRow({
 
       {selected && (
         <div className="flex flex-wrap items-center gap-2 border-t border-indigo-100 px-5 py-3 sm:pl-[4.75rem]">
+          <button
+            type="button"
+            onClick={onDownload}
+            disabled={downloading}
+            className={primaryButtonSmall}
+          >
+            {downloading ? "Downloading…" : "Download"}
+          </button>
           {resource.canManage ? (
             <>
               <button
@@ -92,8 +108,8 @@ export default function ResourceRow({
             </>
           ) : (
             <p className="text-sm text-slate-500">
-              You can view this resource, but only {resource.ownerName} or an
-              administrator can manage it.
+              Only {resource.ownerName} or an administrator can rename, share or
+              delete this resource.
             </p>
           )}
         </div>

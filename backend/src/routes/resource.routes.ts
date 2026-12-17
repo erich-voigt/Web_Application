@@ -1,4 +1,5 @@
 import express, { Router } from "express";
+import { downloadResource } from "../controllers/download.controller.js";
 import {
   getSharing,
   listResources,
@@ -21,6 +22,7 @@ router.post(
   express.raw({ type: "application/octet-stream", limit: MAX_UPLOAD_BYTES }),
   uploadResource,
 );
+router.get("/:id/download", downloadResource); // also answers HEAD
 router.patch("/:id", renameResource);
 router.delete("/:id", removeResource);
 router.get("/:id/sharing", getSharing);

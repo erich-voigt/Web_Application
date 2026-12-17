@@ -10,7 +10,19 @@ import resourceRoutes from "./routes/resource.routes.js";
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
 
-app.use(cors());
+// Other front ends (other origins) call this API too. Browsers only let their
+// scripts read these response headers if they are listed here (needed to read
+// the file name and size of a download).
+app.use(
+  cors({
+    exposedHeaders: [
+      "Content-Disposition",
+      "Content-Length",
+      "Content-Range",
+      "Accept-Ranges",
+    ],
+  }),
+);
 app.use(express.json());
 
 app.use("/api/health", healthRoutes);
